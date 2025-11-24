@@ -5,12 +5,14 @@
 <h1>Meetings</h1>
 
 <div id="meetings">
-  <% @meetings.each do |meeting| %>
-    <%= render meeting %>
-    <p>
-      <%= link_to "Show this meeting", meeting %>
-    </p>
-  <% end %>
+  <table class="table">
+    <% @meetings.each do |meeting| %>
+      <tr>
+        <td><%= meeting.name %></td>
+        <td><%= meeting.day(session[:timezone]) %></td>
+        <td><%= meeting.meeting_time(session[:timezone]) %></td>
+        <td><%= meeting.location.city %></td>
+      </tr>
+    <% end %>
+  </table>
 </div>
-
-<%= link_to "New meeting", new_meeting_path %>
